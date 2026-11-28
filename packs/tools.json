@@ -1,0 +1,52 @@
+{
+  "dispatch": [
+    {
+      "name": "高德搜地址",
+      "match": "(?s)^(?=.*[省市县区])(?=.*(路|街|道|巷|弄|号|村|镇|小区|大厦|广场|中心)).{6,80}$",
+      "matchMode": "text",
+      "target": "com.autonavi.minimap",
+      "action": "scheme",
+      "activity": "",
+      "scheme": "androidamap://poi?sourceApplication=ExLink&keywords={text_enc}&dev=0",
+      "template": "",
+      "extract": "",
+      "resolve302": false,
+      "redistribute": false,
+      "copyAfter": false,
+      "source": "both",
+      "enabled": true
+    },
+    {
+      "name": "高德地图",
+      "match": "amap.com amap.com.cn autonavi.com",
+      "matchMode": "host",
+      "target": "com.autonavi.minimap",
+      "action": "view",
+      "activity": "",
+      "scheme": "",
+      "template": "",
+      "extract": "",
+      "resolve302": false,
+      "redistribute": false,
+      "copyAfter": false,
+      "source": "both",
+      "enabled": true
+    },
+    {
+      "name": "夸克浏览器",
+      "match": "quark.cn",
+      "matchMode": "host",
+      "target": "com.quark.browser",
+      "action": "view",
+      "activity": "",
+      "scheme": "",
+      "template": "",
+      "extract": "",
+      "resolve302": false,
+      "redistribute": false,
+      "copyAfter": false,
+      "source": "both",
+      "enabled": true
+    }
+  ]
+}
