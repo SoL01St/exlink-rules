@@ -1,30 +1,31 @@
 # ExLink 规则仓库
 
-[ExLink](https://github.com/SoL01St/exlindev)（LSPosed 模块：复制/点击链接直接进对应 App）的**分发规则**集合。
+[ExLink](https://github.com/SoL01St/exlindev)（LSPosed 模块：复制 / 点击链接直接进对应 App）的**分发规则**仓库。
 
 复制一条网盘、电商或视频分享链接，ExLink 按这里的规则直接拉起目标 App 的原生分享页 / 详情页，而不是先进内置浏览器再跳一次。
+
+## 内容
+
+整个仓库只有一份规则文件 `rules.json`，不分类。想只导入其中几条，在 App 的预览列表里取消勾选即可。
 
 ## 在 App 里使用
 
 1. 打开 ExLink → 底部「规则」页
-2. 右上角 `⋮` →「从云端导入」
-3. 点「使用官方仓库」里的规则包（`全部规则` / `网盘` / `电商` / `内容` / `工具`）
-4. 看一眼远端条数与「新增 X · 覆盖 Y」，点「导入 N 条」
+2. 右上角 `⋮` →「从云端仓库恢复」
+3. 打开对话框时自动拉取官方仓库，列表里逐条预览（名称、匹配内容、打开方式）
+4. 默认全选，需要哪几条就取消哪几条（顶部有「全选」开关）
+5. 点「导入选中 N 条」
 
 导入是**合并**：同一目标 + 同一匹配（`target` + `match`）覆盖本地那条，其余追加。仓库里删掉的规则不会从你手机上消失，需要手动删。
 
 ## 地址
 
-| 规则包 | 地址 |
+| 用途 | 地址 |
 | --- | --- |
-| 全部 rules.json | `https://raw.githubusercontent.com/SoL01St/exlink-rules/main/rules.json` |
-| packs/netdisk.json 网盘 | `https://raw.githubusercontent.com/SoL01St/exlink-rules/main/packs/netdisk.json` |
-| packs/shopping.json 电商 | `https://raw.githubusercontent.com/SoL01St/exlink-rules/main/packs/shopping.json` |
-| packs/content.json 内容 | `https://raw.githubusercontent.com/SoL01St/exlink-rules/main/packs/content.json` |
-| packs/tools.json 工具 | `https://raw.githubusercontent.com/SoL01St/exlink-rules/main/packs/tools.json` |
+| 主源 | `https://raw.githubusercontent.com/SoL01St/exlink-rules/main/rules.json` |
+| 镜像 | `https://cdn.jsdelivr.net/gh/SoL01St/exlink-rules@main/rules.json` |
 
-`raw.githubusercontent.com` 在国内偶尔连不上，可把 `https://raw.githubusercontent.com/SoL01St/exlink-rules/main/` 换成
-`https://cdn.jsdelivr.net/gh/SoL01St/exlink-rules@main/` 再填进 App 的自定义地址框。
+`raw.githubusercontent.com` 在国内偶尔连不上，App 里主源失败会自动切镜像；也可以自己把镜像地址填进「其他地址」。
 
 ## 文件格式
 
@@ -57,16 +58,17 @@
 | `extract` | 正则以捕获组取占位符；配合 `scheme` 里的 `{1}` `{2}` |
 | `resolve302` | 短链先跟 302 拿到真实地址再匹配 |
 | `source` | `both` 复制与点击都生效、`copy` 只在复制时、`click` 只在点击时 |
-| `enabled` | 导入时会按「目标应用是否安装」自动关掉未安装的规则，所以仓库里可以全给 `true` |
+| `enabled` | 是否启用。导入时还会按「目标应用是否安装」自动关掉未安装的 |
 
-## 两条约定（重要）
+## 三条约定（重要）
 
-- **列表顺序就是优先级**，先匹配到的生效。所以具体域名要排在泛域名前面：`waimai.meituan.com` 在 `meituan.com` 前、`pan.quark.cn`（夸克网盘）在 `quark.cn`（夸克浏览器）前。
-- 仓库里的 `enabled` 全部写 `true`，装没装由 App 自己判断。这样同一个文件在所有人都能用。
+- **列表顺序就是优先级**，先匹配到的生效。具体域名要排在泛域名前面：`waimai.meituan.com` 在 `meituan.com` 前、`pan.quark.cn`（夸克网盘）在 `quark.cn`（夸克浏览器）前。
+- 仓库里保留了几条 `enabled: false` 的规则（夸克浏览器、中国移动云盘、B站国际版、Telegram），当作占位和参考：想用的用户自己打开开关就行，不需要它们的人导入后也不会凭空多出规则。
+- 只依赖目标 App **真实注册**的入口。比如闲鱼只接受 `h5.m.goofish.com` / `pages.goofish.com`，写成 `www.goofish.com` 只会打开失败再回退浏览器，所以不要加。
 
 ## 投稿
 
-规则有误、想加新站点，直接开 issue 或 PR 改 `rules.json` 与对应 `packs/*.json`（两边保持一致）。PR 请附一条能复现的链接。
+规则有误、想加新站点，直接开 issue 或 PR 改 `rules.json`。PR 请附一条能复现的链接，以及目标 App 能不能真的接收这个链接（可以先用 `cmd package resolve-activity -a android.intent.action.VIEW -d <链接> -p <包名>` 验一下）。
 
 ## 许可
 
