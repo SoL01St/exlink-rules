@@ -222,7 +222,7 @@
       "redistribute": false,
       "copyAfter": false,
       "source": "both",
-      "enabled": false
+      "enabled": true
     },
     {
       "name": "夸克网盘",
@@ -526,7 +526,7 @@
       "redistribute": false,
       "copyAfter": false,
       "source": "both",
-      "enabled": false
+      "enabled": true
     },
     {
       "name": "B站动态",
@@ -574,7 +574,7 @@
       "redistribute": false,
       "copyAfter": false,
       "source": "both",
-      "enabled": false
+      "enabled": true
     },
     {
       "name": "B站视频",
@@ -638,7 +638,7 @@
       "redistribute": false,
       "copyAfter": false,
       "source": "both",
-      "enabled": false
+      "enabled": true
     }
   ]
 }
