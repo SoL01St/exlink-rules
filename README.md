@@ -64,7 +64,8 @@
 
 - **列表顺序就是优先级**，先匹配到的生效。具体域名要排在泛域名前面：`waimai.meituan.com` 在 `meituan.com` 前、`pan.quark.cn`（夸克网盘）在 `quark.cn`（夸克浏览器）前。
 - 仓库里的 `enabled` 一律写 `true`：导入时 App 会按「目标应用装没装」自动开关，装了的就是启用的，没装的自动关掉。已经在你手机上的同一条规则只会被跳过、不会覆盖，所以你手动关掉的规则不会被重新打开。
-- 只依赖目标 App **真实注册**的入口。比如闲鱼只接受 `h5.m.goofish.com` / `pages.goofish.com`，写成 `www.goofish.com` 只会打开失败再回退浏览器，所以不要加。
+- 只依赖目标 App **真实注册**的入口。闲鱼不认 `https://h5.m.goofish.com/...`（系统只会弹选择器），所以走自家 scheme `fleamarket://item?id={1}`，`itemId` 用 `extract` 取。
+- 短链（`m.tb.cn`、`e.tb.cn` 这类）要开 `resolve302` + `redistribute`：它们回的是 200 + 页面里 JS 跳转，不是 302；先展开拿到真实地址，再按真实域名匹配一次，才能正确分给闲鱼 / 淘宝。
 
 ## 投稿
 
