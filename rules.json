@@ -481,6 +481,22 @@
       "enabled": true
     },
     {
+      "name": "迅雷 ed2k",
+      "match": "ed2k",
+      "matchMode": "host",
+      "target": "com.xunlei.downloadprovider",
+      "action": "view",
+      "activity": "",
+      "scheme": "",
+      "template": "",
+      "extract": "",
+      "resolve302": false,
+      "redistribute": false,
+      "copyAfter": false,
+      "source": "both",
+      "enabled": true
+    },
+    {
       "name": "迅雷云盘",
       "match": "pan.xunlei.com",
       "matchMode": "host",
