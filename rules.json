@@ -257,6 +257,22 @@
       "enabled": true
     },
     {
+      "name": "快递单号-菜鸟查件（宽松）",
+      "match": "(?i)\\b\\d{12,15}\\b",
+      "matchMode": "text",
+      "target": "com.cainiao.wireless",
+      "action": "scheme",
+      "activity": "",
+      "scheme": "cainiao://router?__linkOptions__=guoguo%3A%2F%2Fgo%2Flogistic%3FmailNo%3D{1}",
+      "template": "",
+      "extract": "(?i)\\b(\\d{12,15})\\b",
+      "resolve302": false,
+      "redistribute": false,
+      "copyAfter": false,
+      "source": "copy",
+      "enabled": true
+    },
+    {
       "name": "快手短链",
       "match": "v\\.kuaishou\\.com/[A-Za-z0-9]+",
       "matchMode": "regex",
