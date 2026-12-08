@@ -241,6 +241,22 @@
       "enabled": true
     },
     {
+      "name": "快递单号-菜鸟查件",
+      "match": "(?i)\\b(?:ANEKY|BTWYL|ZTOKY|YDKY|CNSD|SXJD|YMDD|KYSY|XFEX|JTSD|JTO|JDB|JDC|JDD|JDG|HTKY|DPK|DPL|ZJS|YTO|EMS|DBL|ZTO|STO|SF|YD|JT|JD|FW|US|TT|PA|PB|YT|ZT)\\d{9,20}\\b",
+      "matchMode": "text",
+      "target": "com.cainiao.wireless",
+      "action": "scheme",
+      "activity": "",
+      "scheme": "guoguo://go/logistic?mailNo={1}",
+      "template": "",
+      "extract": "(?i)\\b((?:ANEKY|BTWYL|ZTOKY|YDKY|CNSD|SXJD|YMDD|KYSY|XFEX|JTSD|JTO|JDB|JDC|JDD|JDG|HTKY|DPK|DPL|ZJS|YTO|EMS|DBL|ZTO|STO|SF|YD|JT|JD|FW|US|TT|PA|PB|YT|ZT)\\d{9,20})\\b",
+      "resolve302": false,
+      "redistribute": false,
+      "copyAfter": false,
+      "source": "copy",
+      "enabled": true
+    },
+    {
       "name": "快手短链",
       "match": "v\\.kuaishou\\.com/[A-Za-z0-9]+",
       "matchMode": "regex",
