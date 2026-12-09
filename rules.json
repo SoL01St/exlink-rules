@@ -354,22 +354,6 @@
     },
     {
       "name": "网易云音乐",
-      "match": "music.163.com",
-      "matchMode": "host",
-      "target": "com.netease.cloudmusic",
-      "action": "view",
-      "activity": "",
-      "scheme": "",
-      "template": "",
-      "extract": "",
-      "resolve302": false,
-      "redistribute": false,
-      "copyAfter": false,
-      "source": "both",
-      "enabled": true
-    },
-    {
-      "name": "网易云音乐（1）",
       "match": "163cn.tv music.163.com",
       "matchMode": "host",
       "target": "com.netease.cloudmusic",
