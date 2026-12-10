@@ -41,6 +41,7 @@
       "scheme": "bdnetdisk://n/action.SHARE_LINK?surl={1}",
       "extract": "pan\\.baidu\\.com/s/1([a-zA-Z0-9_-]+)",
       "source": "copy",
+      "clearClipboardBeforeJump": false,
       "enabled": true
     }
   ]
@@ -58,6 +59,7 @@
 | `extract` | 正则以捕获组取占位符；配合 `scheme` 里的 `{1}` `{2}` |
 | `resolve302` | 短链先跟 302 拿到真实地址再匹配 |
 | `source` | `both` 复制与点击都生效、`copy` 只在复制时、`click` 只在点击时 |
+| `clearClipboardBeforeJump` | 从复制直达气泡跳转前是否清空系统剪贴板，仅复制来源生效；默认 `false`。清空失败会取消跳转 |
 | `enabled` | 是否启用。导入时还会按「目标应用是否安装」自动关掉未安装的 |
 
 ## 三条约定（重要）
@@ -66,6 +68,7 @@
 - 仓库里的 `enabled` 一律写 `true`：导入时 App 会按「目标应用装没装」自动开关，装了的就是启用的，没装的自动关掉。已经在你手机上的同一条规则只会被跳过、不会覆盖，所以你手动关掉的规则不会被重新打开。
 - 只依赖目标 App **真实注册**的入口。闲鱼不认 `https://h5.m.goofish.com/...`（系统只会弹选择器），所以走自家 scheme `fleamarket://item?id={1}`，`itemId` 用 `extract` 取。
 - 短链（`m.tb.cn`、`e.tb.cn` 这类）要开 `resolve302` + `redistribute`：它们回的是 200 + 页面里 JS 跳转，不是 302；先展开拿到真实地址，再按真实域名匹配一次，才能正确分给闲鱼 / 淘宝。
+- `clearClipboardBeforeJump` 仅在复制直达气泡跳转时生效，点击链接胶囊不受影响；云规则默认 `false`，只有确实需要避免目标应用读取剪贴板并重复弹窗时才设为 `true`。
 
 ## 投稿
 
