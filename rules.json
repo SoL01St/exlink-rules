@@ -334,7 +334,8 @@
       "redistribute": false,
       "copyAfter": false,
       "source": "both",
-      "enabled": true
+      "enabled": true,
+      "clearClipboardBeforeJump": true
     },
     {
       "name": "淘宝短链",
@@ -350,7 +351,8 @@
       "redistribute": true,
       "copyAfter": false,
       "source": "both",
-      "enabled": true
+      "enabled": true,
+      "clearClipboardBeforeJump": true
     },
     {
       "name": "网易云音乐",
