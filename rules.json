@@ -611,6 +611,22 @@
       "enabled": true
     },
     {
+      "name": "B站短链（bili2233）",
+      "match": "bili2233\\.cn/[A-Za-z0-9]+",
+      "matchMode": "regex",
+      "target": "tv.danmaku.bili",
+      "action": "view",
+      "activity": "",
+      "scheme": "",
+      "template": "",
+      "extract": "",
+      "resolve302": false,
+      "redistribute": false,
+      "copyAfter": false,
+      "source": "both",
+      "enabled": true
+    },
+    {
       "name": "B站国际版",
       "match": "bilibili\\.tv",
       "matchMode": "regex",
