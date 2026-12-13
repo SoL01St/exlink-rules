@@ -355,6 +355,22 @@
       "clearClipboardBeforeJump": true
     },
     {
+      "name": "淘宝闪购",
+      "match": "ug.ele.me",
+      "matchMode": "host",
+      "target": "me.ele",
+      "action": "scheme",
+      "activity": "",
+      "scheme": "eleme://catering?restaurant_id={1}",
+      "template": "",
+      "extract": "restaurant_id(?:%3D|=)(E[0-9]+)",
+      "resolve302": false,
+      "redistribute": false,
+      "copyAfter": false,
+      "source": "both",
+      "enabled": true
+    },
+    {
       "name": "网易云音乐",
       "match": "163cn.tv music.163.com",
       "matchMode": "host",
