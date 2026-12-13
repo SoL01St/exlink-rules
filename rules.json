@@ -322,7 +322,7 @@
     },
     {
       "name": "淘宝",
-      "match": "taobao.com",
+      "match": "taobao.com tmall.com",
       "matchMode": "host",
       "target": "com.taobao.taobao",
       "action": "scheme",
