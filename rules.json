@@ -545,7 +545,7 @@
       "resolve302": false,
       "redistribute": false,
       "copyAfter": false,
-      "source": "both",
+      "source": "copy",
       "enabled": true
     },
     {
