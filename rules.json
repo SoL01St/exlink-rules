@@ -371,6 +371,22 @@
       "enabled": true
     },
     {
+      "name": "QQ音乐",
+      "match": "y.qq.com",
+      "matchMode": "host",
+      "target": "com.tencent.qqmusic",
+      "action": "scheme",
+      "activity": "",
+      "scheme": "qqmusic://qq.com/ui/playSong?songmid={1}",
+      "template": "",
+      "extract": "(?:songmid=|songDetail/)([0-9A-Za-z]+)",
+      "resolve302": true,
+      "redistribute": false,
+      "copyAfter": false,
+      "source": "both",
+      "enabled": true
+    },
+    {
       "name": "微博",
       "match": "weibo.com weibo.cn",
       "matchMode": "host",
