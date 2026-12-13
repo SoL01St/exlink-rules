@@ -339,7 +339,7 @@
     },
     {
       "name": "淘宝短链",
-      "match": "m.tb.cn e.tb.cn",
+      "match": "m.tb.cn e.tb.cn t.cn",
       "matchMode": "host",
       "target": "com.taobao.taobao",
       "action": "scheme",
