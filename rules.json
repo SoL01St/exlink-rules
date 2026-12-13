@@ -419,6 +419,22 @@
       "enabled": true
     },
     {
+      "name": "小黑盒",
+      "match": "xiaoheihe.cn",
+      "matchMode": "host",
+      "target": "com.max.xiaoheihe",
+      "action": "scheme",
+      "activity": "",
+      "scheme": "heybox://%7B%22protocol_type%22%3A%22openLink%22%2C%22link%22%3A%7B%22link_tag%22%3A11%2C%22linkid%22%3A%22{1}%22%7D%2C%22open_source%22%3A%22%2Fbbs%2Fpost_share%22%7D",
+      "template": "",
+      "extract": "(?:link_id=|/link/)([0-9a-zA-Z]+)",
+      "resolve302": false,
+      "redistribute": false,
+      "copyAfter": false,
+      "source": "both",
+      "enabled": true
+    },
+    {
       "name": "小红书",
       "match": "www.xiaohongshu.com|xhslink\\.(cn|com)",
       "matchMode": "regex",
