@@ -1043,6 +1043,22 @@
       "copyAfter": false,
       "source": "both",
       "enabled": true
+    },
+    {
+      "name": "WPS 文档",
+      "match": "kdocs.cn",
+      "matchMode": "host",
+      "target": "cn.wps.moffice_eng",
+      "action": "view",
+      "activity": "",
+      "scheme": "",
+      "template": "",
+      "extract": "",
+      "resolve302": false,
+      "redistribute": false,
+      "copyAfter": false,
+      "source": "both",
+      "enabled": true
     }
   ]
 }
