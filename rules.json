@@ -178,7 +178,7 @@
     },
     {
       "name": "抖音短链",
-      "match": "v\\.douyin\\.com/[A-Za-z0-9]+",
+      "match": "v\\.douyin\\.com/[A-Za-z0-9_-]+",
       "matchMode": "regex",
       "target": "com.ss.android.ugc.aweme",
       "action": "scheme",
@@ -354,7 +354,7 @@
     },
     {
       "name": "快手短链",
-      "match": "v\\.kuaishou\\.com/[A-Za-z0-9]+",
+      "match": "v\\.kuaishou\\.com/[A-Za-z0-9_-]+",
       "matchMode": "regex",
       "target": "com.smile.gifmaker",
       "action": "view",
@@ -710,7 +710,7 @@
     },
     {
       "name": "小红书短链",
-      "match": "xhslink\\.(?:cn|com)/[A-Za-z0-9]+",
+      "match": "xhslink\\.(?:cn|com)/[A-Za-z0-9_-]+",
       "matchMode": "regex",
       "target": "com.xingin.xhs",
       "action": "scheme",
@@ -902,7 +902,7 @@
     },
     {
       "name": "B站短链",
-      "match": "b23\\.tv/[A-Za-z0-9]+",
+      "match": "b23\\.tv/[A-Za-z0-9_-]+",
       "matchMode": "regex",
       "target": "tv.danmaku.bili",
       "action": "view",
@@ -918,7 +918,7 @@
     },
     {
       "name": "B站短链（bili2233）",
-      "match": "bili2233\\.cn/[A-Za-z0-9]+",
+      "match": "bili2233\\.cn/[A-Za-z0-9_-]+",
       "matchMode": "regex",
       "target": "tv.danmaku.bili",
       "action": "view",
